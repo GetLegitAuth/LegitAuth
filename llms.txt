@@ -1,0 +1,98 @@
+# LegitAuth (Legit Auth) - AI & Developer Guide
+> Software Licensing, Universal HWID Locking, Cloud EXE/DLL Protector, Standalone Loaders & 16-Language Auth SDK Platform (https://legitauth.site)
+
+This document explains exact step-by-step UI navigation, SDK integration, client APIs, plans, and troubleshooting for LegitAuth.
+
+## 1. Quick Start: Dashboard Button-by-Button Navigation
+1. **Sign In / Sign Up**: Open `https://legitauth.site/login` (Email + OTP signup, Password login, Google Sign-In, or Reseller & Manager Portal).
+2. **Create Application & Copy Credentials**:
+   - Click **Applications** (`/apps`) in the left sidebar.
+   - Enter your application name (1-22 chars) and click **Create Application**.
+   - Copy **App Name**, **Owner ID**, **App Secret**, and **Version** (default `1.0`).
+3. **Integrate SDK (Example: C#, C++, Python)**:
+   - Click **SDK Documentation** (`/SDK-documentation`) in the left sidebar (General Platform Guide is at `https://legitauth.site/docs`).
+   - Choose your language tab (e.g., **C#**, **C++**, **Python**, **JS**, **Java**, **Kotlin**, **Rust**, **Go**, **PHP**, **PowerShell**, **AHK**, **Swift**, **Dart**, **Batch**, **Ruby**, or **Custom REST**).
+   - Click **Download SDK** (or fetch `/download/auth` for `LegitAuth.cs`) and add it to your project.
+   - Paste the initialization snippet with your `App Name`, `Owner ID`, `App Secret`, and `Version`.
+4. **Generate License Keys & Add Users**:
+   - Click **Workspace** (`/workspace`) in the left sidebar and select your App from the top dropdown.
+   - **Users tab**: Enter `Username`, `Password`, `Expiry Days`, toggle `HWID Lock`, and click **Add User**.
+   - **Licenses tab**: Set `Amount` (1-500/batch), `Days` (`0` = Lifetime), `HWID Lock`, optional `Mask` (Epic+ plan), optional `.txt` export, and click **Generate Licenses**.
+5. **Reset HWID / Ban / Expiry**:
+   - In **Workspace -> Users** or **Licenses**, open a row's manage action to click **Reset HWID**, **Ban/Unban**, **Toggle HWID Lock**, or **Extend/Reduce/Lifetime Expiry**.
+6. **App Settings (Maintenance Mode, Security & Rate Limits)**:
+   - Open **Workspace -> App Settings**, edit `Status` (`active` or `paused`), `Version`, `Dev Message (MOTD)`, `Heartbeat Seconds`, `Kill-Switch`, `VPN Blocker`, `Single-Instance Mutex`, `Rate Limit Attempts/Seconds`, `Debug Mode`, then click **Save Settings**.
+7. **Cloud Protector & Standalone Loader Builder (Enterprise Plan)**:
+   - Open **Workspace -> Cloud Protector**, upload your `.exe` or `.dll` (1 GB total account vault quota).
+   - Click **Download Loader** to configure `Loader Type` (`UI` WinForms or `CMD` Console), `Auth Mode` (`Dual`, `License Key`, or `User/Pass`), `Execution Mode` (`Cache` or `Stream`), custom banner/links/filename, and download your protected `.exe` loader.
+8. **Anti-Tamper & Custom Messages (Epic+ Plan)**:
+   - **Workspace -> Tamper Protection**: Monitor cracking/debugger alerts, toggle `Auto-HWID Ban on Tamper`, and manually ban/unban HWIDs.
+   - **Workspace -> Custom Messages** (or **Settings -> Custom Messages**): Customize client error/success text (e.g., `LOGIN_SUCCESS`, `HWID_MISMATCH`, `INVALID_LICENSE`).
+9. **Discord Bot Integration (Enterprise Plan)**:
+   - Open **Sidebar -> Discord Bot**, copy your `Discord Link Key`, run `/link-key` inside your Discord server, then click **Approve** in Dashboard Link Requests.
+   - Commands include `/select-application`, `/license generate`, `/create-user`, `/user reset-hwid`, `/user ban`, `/stats app`.
+
+## 2. How to Integrate C# SDK (Exact Steps)
+- **Step 1**: Open `https://legitauth.site/SDK-documentation` (Dashboard Sidebar -> **SDK Documentation**) -> select **C#** tab, OR download directly from `https://legitauth.site/download/auth` (`LegitAuth.cs`).
+- **Step 2**: In Visual Studio, right-click your project -> **Add -> Existing Item** -> select `LegitAuth.cs`.
+- **Step 3**: Copy `App Name`, `Owner ID`, `App Secret`, and `Version` from **Sidebar -> Applications** (or Workspace).
+- **Step 4**: Initialize and verify license/login in `Program.cs`:
+```csharp
+using System;
+using LegitAuth;
+
+class Program {
+    static void Main() {
+        LegitAuthApp.init("YOUR_APP_NAME", "YOUR_OWNER_ID", "YOUR_APP_SECRET", "1.0");
+        Console.Write("Enter License Key: ");
+        string key = Console.ReadLine();
+
+        if (LegitAuthApp.license_sync(key)) {
+            Console.WriteLine("Success! User: " + LegitAuthApp.user_data.username);
+            Console.WriteLine("Expires: " + LegitAuthApp.user_data.expires_at);
+            Console.WriteLine("Dev Msg: " + LegitAuthApp.dev_message);
+        } else {
+            Console.WriteLine("Denied: " + LegitAuthApp.response.message);
+        }
+    }
+}
+```
+- Useful C# methods: `LegitAuthApp.login_sync(user, pass)`, `LegitAuthApp.license_sync(key)`, `LegitAuthApp.register_sync(user, pass, key)`, `LegitAuthApp.check_session_sync()`, `LegitAuthApp.log(msg)` (async methods `login`, `license`, `register` also available).
+
+## 3. All 16 Official SDK Download URLs
+- C#: https://legitauth.site/download/auth (`/download/csharp`)
+- C++: https://legitauth.site/download/cpp
+- Python: https://legitauth.site/download/python
+- JavaScript/Node.js: https://legitauth.site/download/js
+- Java: https://legitauth.site/download/java
+- Kotlin: https://legitauth.site/download/kotlin
+- Rust: https://legitauth.site/download/rust
+- Go: https://legitauth.site/download/go
+- PHP: https://legitauth.site/download/php
+- PowerShell: https://legitauth.site/download/powershell
+- AutoHotkey: https://legitauth.site/download/ahk
+- Swift: https://legitauth.site/download/swift
+- Dart/Flutter: https://legitauth.site/download/dart
+- Windows Batch: https://legitauth.site/download/batch
+- Ruby: https://legitauth.site/download/ruby
+- General Platform Docs: `https://legitauth.site/docs`
+- SDK Documentation & Per-language Guides: `https://legitauth.site/SDK-documentation`, `/SDK-documentation/csharp`, `/SDK-documentation/cpp`, `/SDK-documentation/python`, `/SDK-documentation/js`, `/SDK-documentation/java`, `/SDK-documentation/kotlin`, `/SDK-documentation/rust`, `/SDK-documentation/go`
+
+## 4. Public Client REST API Reference (Base: `https://legitauth.site/api/client`)
+- `POST /api/client/login` — Body: `owner_id`, `secret`, `app_name`, `hwid`, and either `license_key` OR (`username` + `password`), optional `version` & `pc_name`.
+- `POST /api/client/register` — Body: `owner_id`, `secret`, `app_name`, `username`, `password`, `license_key`, `hwid`, optional `version`.
+- `POST /api/client/session-check` — Heartbeat session verification (`owner_id`, `secret`, `app_name`, `hwid`, `username`/`license_key`).
+- `POST /api/client/log` — Appends client telemetry log (`owner_id`, `secret`, `app_name`, `message`, optional `username`).
+- `POST /api/client/handshake` — Issues short-lived single-use `nonce` and app security flags.
+- `POST /api/client/tamper-alert` — Reports detected debugger/cracking tool (`threat_tool`, `hwid`, etc.).
+
+## 5. Plans & Pricing
+- **Tester Plan (Free - ₹0)**: Max 2 Apps, 5 Users/app, 5 Licenses/app, HWID locking, all 16 SDKs.
+- **Epic Plan (₹99/month)**: Max 10 Apps, 15 Users/app, 15 Licenses/app, Managers, Custom Client Messages, Anti-Tamper Protection & HWID Blacklist, Custom License Key Mask, Custom Avatar.
+- **Enterprise Plan (₹169/month | ₹70 Epic upgrade | ₹599 Lifetime)**: Unlimited Apps/Users/Licenses, Cloud Binary Protector & Standalone Loader Builder (1 GB vault quota), Resellers Portal with credit balances, Discord Bot Integration & Scoped Reseller Bot Keys.
+
+## 6. Common Troubleshooting
+- **HWID Mismatch**: Go to **Workspace -> Users** or **Licenses** -> Click **Reset HWID** for that user/key.
+- **Version Mismatch**: Ensure the version passed to `init(...)` matches **Workspace -> App Settings -> Version** (`1.0` default).
+- **Application under maintenance / paused**: Set **Workspace -> App Settings -> Status** to `Active` and click **Save Settings**.
+- **Invalid app credentials**: Copy exact `App Name`, `Owner ID`, and `App Secret` from **Applications** or **Workspace**.
