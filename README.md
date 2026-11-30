@@ -7,11 +7,12 @@
 <h1 align="center">🛡️ LegitAuth — Next-Gen Software Licensing & HWID Auth</h1>
 
 <p align="center">
-  <b>The modern, ultra-fast cloud authentication platform for developers, desktop applications, games, and digital tools.</b>
+  <b>The modern, ultra-fast, premium, affordable & safe cloud authentication platform built by Bittu Kumar (India) for developers worldwide.</b>
 </p>
 
 <p align="center">
   <a href="https://legitauth.site"><img src="https://img.shields.io/badge/LegitAuth-v3.0_PRO-0284c7?style=for-the-badge&logo=shield" alt="Version"></a>
+  <a href="https://legitauth.site/about"><img src="https://img.shields.io/badge/Founded-2025_%E2%80%A2_Bittu_Kumar-6366f1?style=for-the-badge" alt="Founder"></a>
   <a href="https://legitauth.site/docs"><img src="https://img.shields.io/badge/Documentation-Live_Docs-10b981?style=for-the-badge&logo=gitbook" alt="Docs"></a>
   <a href="https://legitauth.site"><img src="https://img.shields.io/badge/Supported_Languages-16_Languages-8b5cf6?style=for-the-badge&logo=codeforces" alt="Languages"></a>
   <a href="https://legitauth.site"><img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-f59e0b?style=for-the-badge" alt="Platform"></a>
@@ -39,13 +40,20 @@
 
 ## 🚀 About LegitAuth
 
-**[LegitAuth](https://legitauth.site)** is a modern cloud authentication and software licensing system designed to replace outdated or insecure auth solutions. With built-in Hardware ID (HWID) locking, real-time license management, encrypted API communication, and automated loader stubs, LegitAuth helps you monetize and safeguard your software without running complex backend infrastructure.
+**[LegitAuth](https://legitauth.site)** is a **Premium, Affordable & Safe** cloud authentication and software licensing platform designed to replace outdated or insecure auth solutions. With built-in zero-trust Hardware ID (HWID) locking, anti-tamper protection, real-time license management, encrypted API communication, and automated loader stubs, LegitAuth helps developers monetize and safeguard their applications worldwide without running complex backend infrastructure.
+
+- **Founded:** 2025
+- **Founder, Owner & Developer:** **Bittu Kumar** (India 🇮🇳)
+- **Mission:** Helping developers secure and protect their software with enterprise-grade protection at honest, community-friendly pricing.
 
 ### 🌐 Useful Links
 - **Official Website:** [https://legitauth.site](https://legitauth.site)
+- **About LegitAuth:** [https://legitauth.site/about](https://legitauth.site/about)
 - **Developer Documentation:** [https://legitauth.site/docs](https://legitauth.site/docs)
 - **SDK Reference Portal:** [https://legitauth.site/SDK-documentation](https://legitauth.site/SDK-documentation)
-- **Reseller Portal:** [https://legitauth.site/login](https://legitauth.site/login)
+- **AI Docs (`llms.txt`):** [https://legitauth.site/llms.txt](https://legitauth.site/llms.txt)
+- **Reseller & Creator Portal:** [https://legitauth.site/login](https://legitauth.site/login)
+- **Discord Community:** [https://discord.gg/Q32Fg9XFpd](https://discord.gg/Q32Fg9XFpd)
 
 ---
 
@@ -262,9 +270,11 @@ LegitAuth-SDK-Repo/
 
 ## 📚 Official Documentation & Community
 
+- 🛡️ **About LegitAuth:** [https://legitauth.site/about](https://legitauth.site/about)
 - 📖 **Full Platform Documentation:** [https://legitauth.site/docs](https://legitauth.site/docs)
 - 💻 **SDK Language Hub:** [https://legitauth.site/SDK-documentation](https://legitauth.site/SDK-documentation)
-- 💬 **Live Help & System Status:** [https://legitauth.site](https://legitauth.site)
+- 🤖 **AI Reference (`llms.txt`):** [https://legitauth.site/llms.txt](https://legitauth.site/llms.txt)
+- 💬 **Live Help & System Status:** [https://legitauth.site](https://legitauth.site) | [Discord Support](https://discord.gg/Q32Fg9XFpd)
 
 ---
 
@@ -272,3 +282,5 @@ LegitAuth-SDK-Repo/
 
 This repository is licensed under the [MIT License](LICENSE).
 You are free to integrate these client SDKs into personal and commercial software.
+
+**Built & Maintained by Bittu Kumar (India) — LegitAuth (Founded 2025)**
