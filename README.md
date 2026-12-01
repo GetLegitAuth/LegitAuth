@@ -4,17 +4,17 @@
   </a>
 </p>
 
-<h1 align="center">🛡️ LegitAuth — Next-Gen Software Licensing & HWID Auth</h1>
+<h1 align="center">🛡️ LegitAuth — Next-Gen Ed25519 Software Licensing & HWID Auth (v3.0 PRO)</h1>
 
 <p align="center">
-  <b>The modern, ultra-fast, premium, affordable & safe cloud authentication platform built by Bittu Kumar (India) for developers worldwide.</b>
+  <b>The modern, ultra-fast, premium, affordable &amp; safe Ed25519 cloud authentication platform built by Bittu Kumar (India) for developers worldwide.</b>
 </p>
 
 <p align="center">
-  <a href="https://legitauth.site"><img src="https://img.shields.io/badge/LegitAuth-v3.0_PRO-0284c7?style=for-the-badge&logo=shield" alt="Version"></a>
+  <a href="https://legitauth.site"><img src="https://img.shields.io/badge/LegitAuth-v3.0_PRO_(Ed25519)-0284c7?style=for-the-badge&logo=shield" alt="Version"></a>
   <a href="https://legitauth.site/about"><img src="https://img.shields.io/badge/Founded-2025_%E2%80%A2_Bittu_Kumar-6366f1?style=for-the-badge" alt="Founder"></a>
   <a href="https://legitauth.site/docs"><img src="https://img.shields.io/badge/Documentation-Live_Docs-10b981?style=for-the-badge&logo=gitbook" alt="Docs"></a>
-  <a href="https://legitauth.site"><img src="https://img.shields.io/badge/Supported_Languages-16_Languages-8b5cf6?style=for-the-badge&logo=codeforces" alt="Languages"></a>
+  <a href="https://legitauth.site/SDK-documentation"><img src="https://img.shields.io/badge/SDKs-15_Languages_%2B_REST-8b5cf6?style=for-the-badge&logo=codeforces" alt="Languages"></a>
   <a href="https://legitauth.site"><img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-f59e0b?style=for-the-badge" alt="Platform"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"></a>
 </p>
@@ -24,7 +24,8 @@
 ## 📌 Table of Contents
 
 - [About LegitAuth](#-about-legitauth)
-- [Key Features](#-key-features)
+- [What's New in v3.0 PRO (Ed25519 Core)](#-whats-new-in-v30-pro-ed25519-core)
+- [Plans & Pricing](#-plans--pricing)
 - [Supported Languages & SDKs](#-supported-languages--sdks)
 - [Quick Start Integration](#-quick-start-integration)
   - [C# (.NET)](#1-c-net-example)
@@ -40,62 +41,75 @@
 
 ## 🚀 About LegitAuth
 
-**[LegitAuth](https://legitauth.site)** is a **Premium, Affordable & Safe** cloud authentication and software licensing platform designed to replace outdated or insecure auth solutions. With built-in zero-trust Hardware ID (HWID) locking, anti-tamper protection, real-time license management, encrypted API communication, and automated loader stubs, LegitAuth helps developers monetize and safeguard their applications worldwide without running complex backend infrastructure.
+**[LegitAuth](https://legitauth.site)** is a **Premium, Affordable & Safe** cloud authentication and software licensing platform built to safeguard desktop apps, games, and SaaS tools from cracking, tampering, debuggers, and key sharing. With **RFC 8032 Ed25519 cryptographic signing**, **Strong HWID locking**, **AES-256 Cloud EXE/DLL Protector & GUI/CMD Loaders**, and **zero-dependency v3 SDKs**, LegitAuth works out of the box without any complex setup.
 
 - **Founded:** 2025
-- **Founder, Owner & Developer:** **Bittu Kumar** (India 🇮🇳)
-- **Mission:** Helping developers secure and protect their software with enterprise-grade protection at honest, community-friendly pricing.
+- **Founder, Owner & Lead Developer:** **Bittu Kumar** (India 🇮🇳)
+- **Mission:** Deliver enterprise-grade software protection at honest, community-friendly pricing.
 
 ### 🌐 Useful Links
 - **Official Website:** [https://legitauth.site](https://legitauth.site)
 - **About LegitAuth:** [https://legitauth.site/about](https://legitauth.site/about)
 - **Developer Documentation:** [https://legitauth.site/docs](https://legitauth.site/docs)
 - **SDK Reference Portal:** [https://legitauth.site/SDK-documentation](https://legitauth.site/SDK-documentation)
-- **AI Docs (`llms.txt`):** [https://legitauth.site/llms.txt](https://legitauth.site/llms.txt)
+- **AI Docs (`llms.txt`):** [https://legitauth.site/llms.txt](https://legitauth.site/llms.txt) (also mirrored at [`llms.txt`](llms.txt))
 - **Reseller & Creator Portal:** [https://legitauth.site/login](https://legitauth.site/login)
 - **Discord Community:** [https://discord.gg/Q32Fg9XFpd](https://discord.gg/Q32Fg9XFpd)
 
 ---
 
-## ✨ Key Features
+## ✨ What's New in v3.0 PRO (Ed25519 Core)
 
-- 🔒 **Universal HWID Locking** — Prevents key sharing by locking each license to the user's hardware signature (Motherboard, CPU, BIOS UUID, and MAC address).
-- ⚡ **Sub-50ms API Response Time** — High-velocity global edge network ensures instant user authentication without app lag.
-- 🛡️ **Anti-Tamper & Memory Vault** — Cloud payload delivery allows running your sensitive EXEs and DLLs directly from secure memory without touching disk.
-- 👥 **Role-Based Management** — Multi-tier manager and reseller system with custom credit balances and permission toggles.
-- 🤖 **Discord Bot Integration** — Redeem keys, check user subscription status, and grant Discord server roles automatically.
-- 📦 **16 Official Language SDKs** — Plug-and-play wrappers with identical easy-to-use APIs across all major languages.
+- 🔐 **RFC 8032 Ed25519 Cryptography (`/api/client/v3/*`)** — Every request challenge & server response uses Ed25519 signatures with replay-safe single-use nonces and server public-key pinning (zero external crypto dependencies required!).
+- 🔒 **Strong Hardware ID (HWID) Fingerprinting** — Combines Windows SID + SMBIOS Firmware Table + MachineGuid normalized via SHA-256 across all 15 SDKs.
+- 💓 **Auto Heartbeat + Jitter & Clock-Tamper Defense** — Rolling background session verification anchored to server timestamps.
+- 🗝️ **DPAPI / Encrypted Credentials & Signed Offline Permits** — Secure local credential caching (Windows DPAPI + PBKDF2 120k rounds) and Ed25519-signed offline licenses (`legitauth.offline.v1`).
+- 🎛️ **Enterprise Runtime Helpers** — Built-in Remote Variables (`get_var`), Metadata (`get_metadata`), Feature Flags (`get_flag`), Ed25519-Signed Remote Scripts (`get_script`), Device Login (`device_start` / `device_poll`), Change Password, and Online Auto-Updater (`check_update`).
+- 🛡️ **Anti-Tamper Watchdog & Cloud Binary Vault** — Active debugger/cracker detection + auto-HWID ban, AES-256-CBC Cloud EXE/DLL Protector, and standalone GUI/CMD `.exe` loader builder.
+- 👥 **Resellers, Managers & Discord Bot** — Reseller portal with credit balances, Workspace Managers, and 28-permission scoped Discord Bot automation.
+
+---
+
+## 💎 Plans & Pricing
+
+| Plan | Price | Max Apps | App Users / App | License Keys / App | Included Highlights |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Tester Plan** | **₹0 / Free Forever** | `2` | `10` | `10` | All 15 Ed25519 SDKs + REST API, HWID Lock, Logs, Analytics, Auto-Updates |
+| **Epic Plan** | **₹99 / Month** | `10` | **Unlimited** | **Unlimited** | **1 Reseller Account (Portal Only)**, Anti-Tamper Engine, Custom Messages, Custom Key Mask, Custom DP *(No Managers, No Discord Bot / Reseller Bot)* |
+| **Enterprise Plan** | **₹169 / Month** *(₹70 Epic upgrade)* or **₹599 Lifetime** | **Unlimited** | **Unlimited** | **Unlimited** | **Workspace Managers**, **Cloud Binary Protector & Loader Builder (1 GB Vault)**, **Unlimited Resellers**, **Full Discord Bot & Scoped Reseller Bot Keys** |
 
 ---
 
 ## 📦 Supported Languages & SDKs
 
-All official SDK files are located in the [`sdk/`](sdk/) directory:
+All 15 official **v3.0 Ed25519 SDKs** live in [`sdk/`](sdk/) *(plus Custom REST API `/api/client` & `/api/client/v3` as the 16th option)*:
 
-| Language | SDK File | Example Folder | Status |
-| :--- | :--- | :--- | :--- |
-| **C# (.NET Framework / .NET 6+)** | [`LegitAuth.cs`](sdk/LegitAuth.cs) | [`legitauth-examples/csharp/`](legitauth-examples/csharp/) | 🟢 Stable |
-| **C++ (VS / MinGW / Clang)** | [`LegitAuth.hpp`](sdk/LegitAuth.hpp) | [`legitauth-examples/cpp/`](legitauth-examples/cpp/) | 🟢 Stable |
-| **Python (3.8+)** | [`legitauth.py`](sdk/legitauth.py) | [`legitauth-examples/python/`](legitauth-examples/python/) | 🟢 Stable |
-| **Node.js / JavaScript** | [`legitauth.js`](sdk/legitauth.js) | [`legitauth-examples/nodejs/`](legitauth-examples/nodejs/) | 🟢 Stable |
-| **Java** | [`LegitAuth.java`](sdk/LegitAuth.java) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Kotlin** | [`LegitAuth.kt`](sdk/LegitAuth.kt) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Rust** | [`legitauth.rs`](sdk/legitauth.rs) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Go (Golang)** | [`legitauth.go`](sdk/legitauth.go) | [`sdk/`](sdk/) | 🟢 Stable |
-| **PHP** | [`LegitAuth.php`](sdk/LegitAuth.php) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Ruby** | [`legitauth.rb`](sdk/legitauth.rb) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Dart / Flutter** | [`legitauth.dart`](sdk/legitauth.dart) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Swift** | [`LegitAuth.swift`](sdk/LegitAuth.swift) | [`sdk/`](sdk/) | 🟢 Stable |
-| **PowerShell** | [`LegitAuth.ps1`](sdk/LegitAuth.ps1) | [`sdk/`](sdk/) | 🟢 Stable |
-| **AutoHotkey (AHK)** | [`LegitAuth.ahk`](sdk/LegitAuth.ahk) | [`sdk/`](sdk/) | 🟢 Stable |
-| **Windows Batch** | [`legitauth.bat`](sdk/legitauth.bat) | [`sdk/`](sdk/) | 🟢 Stable |
+> 💡 **GitHub vs Website Download:** SDKs downloaded from [`https://legitauth.site/download/<lang>`](https://legitauth.site/SDK-documentation) come pre-pinned with the live server Ed25519 key. SDKs in this GitHub [`sdk/`](sdk/) folder automatically fetch & pin the live public key from `/api/client/v3/public-key` on `init()` so they work immediately out of the box!
+
+| Language | SDK File | Direct Site Download | Example Folder | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **C# (.NET 4.5+ / .NET 6–9 / AOT)** | [`LegitAuth.cs`](sdk/LegitAuth.cs) | `/download/auth` | [`legitauth-examples/csharp/`](legitauth-examples/csharp/) | 🟢 v3.0 Ed25519 |
+| **C++ (VS / MinGW / WinINet)** | [`LegitAuth.hpp`](sdk/LegitAuth.hpp) | `/download/cpp` | [`legitauth-examples/cpp/`](legitauth-examples/cpp/) | 🟢 v3.0 Ed25519 |
+| **Python (3.7 – 3.14+)** | [`legitauth.py`](sdk/legitauth.py) | `/download/python` | [`legitauth-examples/python/`](legitauth-examples/python/) | 🟢 v3.0 Ed25519 |
+| **Node.js / JavaScript / TS** | [`legitauth.js`](sdk/legitauth.js) | `/download/js` | [`legitauth-examples/nodejs/`](legitauth-examples/nodejs/) | 🟢 v3.0 Ed25519 |
+| **Java (8 – 23+)** | [`LegitAuth.java`](sdk/LegitAuth.java) | `/download/java` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Kotlin (JVM / Android)** | [`LegitAuth.kt`](sdk/LegitAuth.kt) | `/download/kotlin` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Rust (1.70+)** | [`legitauth.rs`](sdk/legitauth.rs) | `/download/rust` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Go (Golang 1.18+)** | [`legitauth.go`](sdk/legitauth.go) | `/download/go` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **PHP (7.4 – 8.3+)** | [`legitauth.php`](sdk/legitauth.php) | `/download/php` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Ruby (2.7+)** | [`legitauth.rb`](sdk/legitauth.rb) | `/download/ruby` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Dart (3.0+) / Flutter** | [`legitauth.dart`](sdk/legitauth.dart) | `/download/dart` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Swift (5.7+ macOS / iOS)** | [`LegitAuth.swift`](sdk/LegitAuth.swift) | `/download/swift` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **PowerShell (5.1 / 7+)** | [`LegitAuth.ps1`](sdk/LegitAuth.ps1) | `/download/powershell` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **AutoHotkey (v1.1+ / v2.0+)** | [`LegitAuth.ahk`](sdk/LegitAuth.ahk) | `/download/ahk` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
+| **Windows Batch (.bat / .cmd)** | [`legitauth.bat`](sdk/legitauth.bat) | `/download/batch` | [`sdk/`](sdk/) | 🟢 v3.0 Ed25519 |
 
 ---
 
 ## ⚡ Quick Start Integration
 
 ### 1. C# (.NET) Example
-Add [`LegitAuth.cs`](sdk/LegitAuth.cs) into your C# project:
+Add [`LegitAuth.cs`](sdk/LegitAuth.cs) into your C# project (zero NuGet packages needed):
 
 ```csharp
 using System;
@@ -107,13 +121,13 @@ class Program
     {
         // 1. Initialize application
         LegitAuthApp.init(
-            name: "YOUR_APP_NAME",
-            ownerid: "YOUR_OWNER_ID",
-            secret: "YOUR_APP_SECRET",
-            version: "1.0"
+            _name: "YOUR_APP_NAME",
+            _ownerid: "YOUR_OWNER_ID",
+            _secret: "YOUR_APP_SECRET",
+            _version: "1.0"
         );
 
-        // 2. Validate license key with HWID lock
+        // 2. Validate license key with Ed25519 + Strong HWID lock
         Console.Write("Enter License Key: ");
         string key = Console.ReadLine();
 
@@ -133,7 +147,7 @@ class Program
 ---
 
 ### 2. C++ Example
-Include [`LegitAuth.hpp`](sdk/LegitAuth.hpp) in your C++ executable:
+Include header-only [`LegitAuth.hpp`](sdk/LegitAuth.hpp) in your C++ project *(MSVC links automatically; MinGW pass `-lwininet -ladvapi32 -lcrypt32`)*:
 
 ```cpp
 #include <iostream>
@@ -141,9 +155,8 @@ Include [`LegitAuth.hpp`](sdk/LegitAuth.hpp) in your C++ executable:
 
 int main()
 {
-    // 1. Initialize LegitAuth
+    // 1. Initialize LegitAuth v3
     LegitAuth::LegitAuthApp app("YOUR_APP_NAME", "YOUR_OWNER_ID", "YOUR_APP_SECRET", "1.0");
-    app.init();
 
     // 2. Verify License
     std::string licenseKey;
@@ -163,47 +176,51 @@ int main()
 ---
 
 ### 3. Python Example
-Import [`legitauth.py`](sdk/legitauth.py) into your script:
+Copy [`legitauth.py`](sdk/legitauth.py) into your project (zero mandatory pip dependencies — pure-Python Ed25519 included):
 
 ```python
-from legitauth import LegitAuth
+from legitauth import LegitAuthApp
 
-# 1. Initialize LegitAuth
-app = LegitAuth(
+# 1. Initialize LegitAuth v3
+app = LegitAuthApp(
     name="YOUR_APP_NAME",
-    owner_id="YOUR_OWNER_ID",
+    ownerid="YOUR_OWNER_ID",
     secret="YOUR_APP_SECRET",
     version="1.0"
 )
+app.init()
 
 # 2. Check License
 license_key = input("Enter License Key: ").strip()
 if app.license(license_key):
-    print(f"[+] Welcome, {app.user_data.get('username')}!")
-    print(f"[+] Expires at: {app.user_data.get('expires_at')}")
+    print(f"[+] Welcome, {app.user_data.username}!")
+    print(f"[+] Expires at: {app.user_data.expires_at}")
 else:
-    print(f"[-] Access Denied: {app.response.get('message')}")
+    print(f"[-] Access Denied: {app.response.message}")
 ```
 
 ---
 
 ### 4. Node.js / JavaScript Example
-Import [`legitauth.js`](sdk/legitauth.js):
+Import [`legitauth.js`](sdk/legitauth.js) (zero npm dependencies required on Node.js):
 
 ```javascript
-const { LegitAuth } = require('./legitauth');
+const { LegitAuthApp } = require('./legitauth');
 
-const app = new LegitAuth({
-    name: 'YOUR_APP_NAME',
-    ownerId: 'YOUR_OWNER_ID',
-    secret: 'YOUR_APP_SECRET',
-    version: '1.0'
-});
+const app = new LegitAuthApp(
+    'YOUR_APP_NAME',
+    'YOUR_OWNER_ID',
+    'YOUR_APP_SECRET',
+    '1.0'
+);
 
 async function main() {
+    await app.init();
+
     const success = await app.license('LEGIT-XXXX-XXXX-XXXX');
     if (success) {
-        console.log(`[+] Logged in as: ${app.userData.username}`);
+        console.log(`[+] Logged in as: ${app.user_data.username}`);
+        console.log(`[+] Expires at: ${app.user_data.expires_at}`);
     } else {
         console.log(`[-] Error: ${app.response.message}`);
     }
@@ -216,23 +233,21 @@ main();
 
 ## ⚙️ Dashboard Credentials Setup
 
-To connect your software with LegitAuth:
-
 1. Create an account or log in at **[https://legitauth.site/login](https://legitauth.site/login)**.
-2. Go to the **Applications** tab in your dashboard.
-3. Click **Create Application** and copy your credentials:
-   - **App Name** (e.g., `MyProgram`)
-   - **Owner ID** (Your unique creator ID)
-   - **App Secret** (Keep this secure!)
-   - **Version** (e.g., `1.0`)
-4. Paste these values into your SDK initialization code.
+2. Open **Applications** (`/apps`) in the sidebar and click **Initialize App**.
+3. Copy your credentials:
+   - **App Name**
+   - **Owner ID**
+   - **App Secret** *(Keep private!)*
+   - **Version** *(e.g. `1.0`)*
+4. Paste them into your SDK initialization call.
 
 ---
 
 ## 📂 Repository Structure
 
 ```text
-LegitAuth-SDK-Repo/
+LegitAuth/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       ├── bug_report.md
@@ -242,25 +257,36 @@ LegitAuth-SDK-Repo/
 │   │   ├── LegitAuthExample.csproj
 │   │   ├── Program.cs
 │   │   └── README.md
-│   ├── cpp/                 # C++ Visual Studio / CMake sample
+│   ├── cpp/                 # C++ Visual Studio / CMake / MinGW sample
 │   │   ├── CMakeLists.txt
 │   │   ├── main.cpp
 │   │   └── README.md
-│   ├── python/              # Python 3 demo with requirements.txt
+│   ├── python/              # Python 3 demo
 │   │   ├── example.py
 │   │   ├── requirements.txt
 │   │   └── README.md
-│   └── nodejs/              # Node.js example with package.json
+│   └── nodejs/              # Zero-dependency Node.js example
 │       ├── index.js
 │       ├── package.json
 │       └── README.md
-├── sdk/                     # Official ready-to-use SDKs (16 languages)
+├── sdk/                     # Official ready-to-use v3.0 Ed25519 SDKs (15 languages)
 │   ├── LegitAuth.cs
 │   ├── LegitAuth.hpp
 │   ├── legitauth.py
 │   ├── legitauth.js
 │   ├── LegitAuth.java
-│   └── ... (all languages)
+│   ├── LegitAuth.kt
+│   ├── legitauth.rs
+│   ├── legitauth.go
+│   ├── legitauth.php
+│   ├── legitauth.rb
+│   ├── legitauth.dart
+│   ├── LegitAuth.swift
+│   ├── LegitAuth.ps1
+│   ├── LegitAuth.ahk
+│   ├── legitauth.bat
+│   └── VS_Example.cs
+├── llms.txt                 # Full AI & Developer reference (mirrors https://legitauth.site/llms.txt)
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -274,7 +300,7 @@ LegitAuth-SDK-Repo/
 - 📖 **Full Platform Documentation:** [https://legitauth.site/docs](https://legitauth.site/docs)
 - 💻 **SDK Language Hub:** [https://legitauth.site/SDK-documentation](https://legitauth.site/SDK-documentation)
 - 🤖 **AI Reference (`llms.txt`):** [https://legitauth.site/llms.txt](https://legitauth.site/llms.txt)
-- 💬 **Live Help & System Status:** [https://legitauth.site](https://legitauth.site) | [Discord Support](https://discord.gg/Q32Fg9XFpd)
+- 💬 **Live Help & Discord Support:** [https://discord.gg/Q32Fg9XFpd](https://discord.gg/Q32Fg9XFpd)
 
 ---
 

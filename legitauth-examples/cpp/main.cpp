@@ -5,7 +5,6 @@
 int main()
 {
     LegitAuth::LegitAuthApp app("YourAppName", "YourOwnerId", "YourAppSecret", "1.0");
-    app.init();
 
     std::string key;
     std::cout << "Enter License Key: ";
